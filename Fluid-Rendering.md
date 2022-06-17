@@ -10,3 +10,10 @@ The inputs are simply a list of 3D coordinates representing the particles. Those
 ## Depth Rendering
 
 The first step is to render each particle as a sphere in a depth buffer. Strictly speaking, a 3D sphere can project to an ellipse in a 2D perspective projection, but in practice sticking with spheres work fine and is lighter/easier on computation.
+
+![image](https://user-images.githubusercontent.com/4152247/174349783-656973e1-9ae2-4887-9d8d-718c5d8c35a5.png)
+
+Here's a diffuse rendering to better see the particles:
+
+![image](https://user-images.githubusercontent.com/4152247/174350337-ebdcb42c-f27c-4c58-9a35-95fcfb466a2e.png)
+
