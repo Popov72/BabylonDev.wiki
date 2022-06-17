@@ -17,3 +17,13 @@ Here's a diffuse rendering to better see the particles:
 
 ![image](https://user-images.githubusercontent.com/4152247/174350337-ebdcb42c-f27c-4c58-9a35-95fcfb466a2e.png)
 
+Note that the depth must be a linear depth so that the blur post processes work as expected (see next steps)! So the depth texture is created by recording the z coordinate (in view space) of each projected point of the sphere. In the code, the shaders used to generate this texture are `particleDepth.vertex.glsl` / `particleDepth.fragment.glsl`.
+
+## Depth blurring
+
+Blurring the depth is the important step of the technic, that's how you get the "fluidistic" look in the final rendering:
+
+|Without blurring|With blurring|
+|----------------|-------------|
+|![image](https://user-images.githubusercontent.com/4152247/174350337-ebdcb42c-f27c-4c58-9a35-95fcfb466a2e.png)|
+![image](https://user-images.githubusercontent.com/4152247/174352066-a2139d6e-d1cf-4736-81e0-4bc73670d5bf.png)|
