@@ -62,13 +62,13 @@ Instead of using a fixed thickness for the whole volume, we can try to compute i
 
 Thickness texture:
 
-![image](https://user-images.githubusercontent.com/4152247/174442033-26a45177-6691-4490-9300-7e37647cd1af.png)
+![image](https://user-images.githubusercontent.com/4152247/174442908-5195f771-f4e9-4829-be8d-a2d199be584f.png)
 
 As you can see, the resolution is low (the thickness texture is 256x256 in this screenshot). It's okay, because the thickness is a low frequency signal, the values are smooth and don't vary much from one point to the other. In any case, you should try to use a texture as small as possible for the thickness  texture because it is quite fill-rate intensive. Also, as for the depth texture, we apply a blurring on this texture. This time, however, a standard 2D gaussian blur is enough, we don't need a bilateral filtering.
 
 Blurred thickness texture:
 
-![image](https://user-images.githubusercontent.com/4152247/174442150-4ab4a4dd-1931-4fdc-a6c9-fda0affccd2b.png)
+![image](https://user-images.githubusercontent.com/4152247/174442945-6473336e-5fb9-46b0-8236-82679c9e5a87.png)
 
 Final rendering with a blurred thickness texture:
 
