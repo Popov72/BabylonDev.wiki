@@ -30,9 +30,10 @@ Blurring the depth is the important step of the technic, that's how you get the 
 |![image](https://user-images.githubusercontent.com/4152247/174353686-0bdccced-5f9f-43a6-b761-08f5730ee103.png)|![image](https://user-images.githubusercontent.com/4152247/174352468-af7b726f-7254-45b7-bc5c-af2b175ca274.png)|
 |![image](https://user-images.githubusercontent.com/4152247/174350337-ebdcb42c-f27c-4c58-9a35-95fcfb466a2e.png)|![image](https://user-images.githubusercontent.com/4152247/174352066-a2139d6e-d1cf-4736-81e0-4bc73670d5bf.png)|
 
-As explained in [1](#references)
+As explained in [1](#ref1)
 
 # References
 
-1. [Screen Space Fluid
-Rendering for Games](https://developer.download.nvidia.com/presentations/2010/gdc/Direct3D_Effects.pdf)
+1. <a name="ref1">[Screen Space Fluid
+Rendering for Games](https://developer.download.nvidia.com/presentations/2010/gdc/Direct3D_Effects.pdf) by Simon Green</a>
+1. <a name="ref2">[Implementation of the i3D2018 paper "A Narrow-Range Filter for Screen-Space Fluid Rendering"](https://github.com/ttnghia/RealTimeFluidRendering) by Nghia Truong</a>. The bilateral filtering is implemented in [filter-bigaussian.fs.glsl](https://github.com/ttnghia/RealTimeFluidRendering/blob/master/Shaders/filter-bigaussian.fs.glsl)
