@@ -19,7 +19,7 @@ Here's a diffuse rendering to better see the particles:
 
 The depth must be a linear depth so that the blur post processes work as expected (see next step)! So, the depth texture is created by recording the z coordinate (in view space) of each projected point of the sphere. In the code, the shaders used to generate this texture are [particleDepth.vertex.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/particleDepth.vertex.glsl) / [particleDepth.fragment.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/particleDepth.fragment.glsl).
 
-The normals used for the diffuse rendering are computed thanks to the depth and the uv coordinates. The view space depth as well as the uv coordinates are converted to NDC space and these coordinates are transformed to a view space depth point by multiplying by the inverse projection matrix. We will describe the computation that converts Z from view space to NDC space a little further in the text.
+The normals used for the diffuse rendering are computed thanks to the depth and the uv coordinates. The view space depth as well as the uv coordinates are converted to NDC space and these coordinates are transformed to view space by multiplying by the inverse projection matrix. We will describe the computation that converts Z from view space to NDC space a little further in the text as it is a question that comes often in the Babylon.js forums.
 
 ## Depth blurring
 
@@ -29,3 +29,10 @@ Blurring the depth is the important step of the technic, that's how you get the 
 |----------------|-------------|
 |![image](https://user-images.githubusercontent.com/4152247/174353686-0bdccced-5f9f-43a6-b761-08f5730ee103.png)|![image](https://user-images.githubusercontent.com/4152247/174352468-af7b726f-7254-45b7-bc5c-af2b175ca274.png)|
 |![image](https://user-images.githubusercontent.com/4152247/174350337-ebdcb42c-f27c-4c58-9a35-95fcfb466a2e.png)|![image](https://user-images.githubusercontent.com/4152247/174352066-a2139d6e-d1cf-4736-81e0-4bc73670d5bf.png)|
+
+As explained in [1](#references)
+
+# References
+
+1. [Screen Space Fluid
+Rendering for Games](https://developer.download.nvidia.com/presentations/2010/gdc/Direct3D_Effects.pdf)
