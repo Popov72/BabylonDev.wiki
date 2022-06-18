@@ -1,5 +1,5 @@
 The fluid rendering implementation is based on the classic paper from Simon Green: [Screen Space Fluid
-Rendering for Games](https://developer.download.nvidia.com/presentations/2010/gdc/Direct3D_Effects.pdf).
+Rendering for Games](https://developer.download.nvidia.com/presentations/2010/gdc/Direct3D_Effects.pdf). You can refer to this doc for more in-depth information as I won't always dig too much in each step.
 
 # Overview
 
@@ -17,7 +17,9 @@ Here's a diffuse rendering to better see the particles:
 
 ![image](https://user-images.githubusercontent.com/4152247/174350337-ebdcb42c-f27c-4c58-9a35-95fcfb466a2e.png)
 
-Note that the depth must be a linear depth so that the blur post processes work as expected (see next steps)! So the depth texture is created by recording the z coordinate (in view space) of each projected point of the sphere. In the code, the shaders used to generate this texture are `particleDepth.vertex.glsl` / `particleDepth.fragment.glsl`.
+The depth must be a linear depth so that the blur post processes work as expected (see next step)! So, the depth texture is created by recording the z coordinate (in view space) of each projected point of the sphere. In the code, the shaders used to generate this texture are [particleDepth.vertex.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/particleDepth.vertex.glsl) / [particleDepth.fragment.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/particleDepth.fragment.glsl).
+
+The normals used for the diffuse rendering are computed thanks to the depth and the uv coordinates. The view space depth as well as the uv coordinates are converted to NDC space and these coordinates are transformed to a view space depth point by multiplying by the inverse projection matrix. We will describe the computation that converts Z from view space to NDC space a little further in the text.
 
 ## Depth blurring
 
