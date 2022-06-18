@@ -74,7 +74,7 @@ Final rendering with a blurred thickness texture:
 
 ![image](https://user-images.githubusercontent.com/4152247/174442445-e495c730-c4bf-454e-8a5b-1b95fd0e9eb4.png)
 
-`Et voilà!` That's what you need to do to render a set of particles as a fluid surface.
+*Et voilà!* That's what you need to do to render a set of particles as a fluid surface.
 
 The next section will delve more in-depth on some of the steps described and some others that I skipped over (as the inclusion of the fluid in an existing scene).
 
