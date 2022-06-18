@@ -44,6 +44,10 @@ Once we have a blurred depth texturing, we can render the fluid.
 
 As explained above, the normal is computed thanks to the depth and the uv coordinates (more details in [1](#ref1) - slides 17/18).
 
+Here are the normals computed for the sample scene:
+
+![image](https://user-images.githubusercontent.com/4152247/174442793-10977845-f18a-41a2-93ca-db6cff33bc4e.png)
+
 For fluid surfaces, it's important to implement the **Fresnel** effect, which is responsible for the higher reflections at grazing angles (again, see [1](#ref1) - slide 39). Also, for a more accurate rendering, we use the Beer's law to compute the refraction color, that states that the light intensity in a volume decreases exponentially as the light goes through: `I=exp(-kd)` with `d` being the distance travelled by the light and `k` the absorption factor (which depends on the volume color). For a basic rendering, we can use a fixed value for `d` (the thickness of the volume) for the entire volume. You end up with something like:
 
 ![image](https://user-images.githubusercontent.com/4152247/174441152-ce529829-9db1-4646-a28a-11afb8d6eb73.png)
