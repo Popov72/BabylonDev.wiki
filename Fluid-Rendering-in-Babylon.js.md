@@ -52,7 +52,7 @@ For fluid surfaces, it's important to implement the **Fresnel** effect, which is
 
 ![image](https://user-images.githubusercontent.com/4152247/174441152-ce529829-9db1-4646-a28a-11afb8d6eb73.png)
 
-The shader used to implement the final fluid rendering is [renderFluid.fragment.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/renderFluid.fragment.glsl). Note that there is also a specific version for WebGPU ([renderFluid.fragment.wgsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/renderFluid.fragment.wgsl)) because depth textures must be declared with a specific type (`texture_depth_2d`) that can't be inferred automatically by the GLSL => WGSL converter.
+The shader used to implement the final fluid rendering is [renderFluid.fragment.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/renderFluid.fragment.glsl). Note that there is also a specific version for WebGPU ([renderFluid.fragment.wgsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/renderFluid.fragment.wgsl)) because depth textures must be declared with a specific type (`texture_depth_2d`) that can't be inferred automatically by the GLSL => WGSL converter (the depth texture we are talking about here is the depth buffer of the scene, not the depth texture of the particles! More on this later).
 
 We can do better by computing a thickness for each texel (see next step), but if you are GPU limited it's a cheaper way to render fluid surfaces.
 
