@@ -19,7 +19,7 @@ Here's a diffuse rendering to better see the particles:
 
 ![image](https://user-images.githubusercontent.com/4152247/174350337-ebdcb42c-f27c-4c58-9a35-95fcfb466a2e.png)
 
-The depth must be a linear depth so that the blur post processes work as expected (see next step)! So, the depth texture is created by recording the z coordinate (in view space) of each projected point of the sphere. In the code, the shaders used to generate this texture are [particleDepth.vertex.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/particleDepth.vertex.glsl) / [particleDepth.fragment.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/particleDepth.fragment.glsl).
+The depth must be a linear depth so that the blur post processes work as expected (see next step)! So, the depth texture is created by recording the z coordinate (in view space) of each projected point of the sphere. The shaders used to generate this texture are [particleDepth.vertex.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/particleDepth.vertex.glsl) / [particleDepth.fragment.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/particleDepth.fragment.glsl).
 
 The normals used for the diffuse rendering are computed thanks to the depth and the uv coordinates. The view space depth as well as the uv coordinates are converted to NDC space and these coordinates are transformed to view space by multiplying by the inverse projection matrix. We will describe the computation that converts Z from view space to NDC space a little further in the text as it is a question that comes often in the Babylon.js forums.
 
@@ -32,7 +32,49 @@ Blurring the depth is the important step of the technic, that's how you get the 
 |![image](https://user-images.githubusercontent.com/4152247/174353686-0bdccced-5f9f-43a6-b761-08f5730ee103.png)|![image](https://user-images.githubusercontent.com/4152247/174352468-af7b726f-7254-45b7-bc5c-af2b175ca274.png)|
 |![image](https://user-images.githubusercontent.com/4152247/174350337-ebdcb42c-f27c-4c58-9a35-95fcfb466a2e.png)|![image](https://user-images.githubusercontent.com/4152247/174352066-a2139d6e-d1cf-4736-81e0-4bc73670d5bf.png)|
 
-As explained in [1](#ref1)
+As explained in [1](#ref1) slides 20-31, a standard 2D gaussian blur won't fit the bill because you could end up blurring particles that are far away in the z dimension if you only stick to the 2D dimension of the texture. A bilateral filtering takes into account the Z depth of each texels to blur and will apply more blurring for small Z differences and less/no blurring when the Z differ too much. Also, the filtering should make sure we blur the same amount according to the distance to the camera: if particles take a sizeable part of the screen (say 200x200 pixels) because they are near the camera, the filter kernel size should be bigger than if they are far away (say 4x4 pixels): the filter kernel size should adapt to the depth of the texel we are currently blurring. We will describe the computation a bit further in this document.
+
+Note that for performance sake, the bilateral filtering is done by applying first a filtering in the X dimension than another filtering in the Y dimension. That's not mathematically correct as bilateral filtering is not separable. Doing two passes produce some artifacts but they are normally not visible / acceptable and it would be too GPU perf consuming to do otherwise anyway, so it's a tradeoff we pay for better perf at the expense of quality.
+
+The shader used to implement the bilateral filtering is [bilateralBlur.fragment.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/bilateralBlur.fragment.glsl).
+
+## Basic Rendering
+
+Once we have a blurred depth texturing, we can render the fluid.
+
+As explained above, the normal is computed thanks to the depth and the uv coordinates (more details in [1](#ref1) - slides 17/18).
+
+For fluid surfaces, it's important to implement the **Fresnel** effect, which is responsible for the higher reflections at grazing angles (again, see [1](#ref1) - slide 39). Also, for a more accurate rendering, we use the Beer's law to compute the refraction color, that states that the light intensity in a volume decreases exponentially as the light goes through: `I=exp(-kd)` with `d` being the distance travelled by the light and `k` the absorption factor (which depends on the volume color). For a basic rendering, we can use a fixed value for `d` (the thickness of the volume) for the entire volume. You end up with something like:
+
+![image](https://user-images.githubusercontent.com/4152247/174441152-ce529829-9db1-4646-a28a-11afb8d6eb73.png)
+
+The shader used to implement the final fluid rendering is [renderFluid.fragment.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/renderFluid.fragment.glsl). Note that there is also a specific version for WebGPU ([renderFluid.fragment.wgsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/renderFluid.fragment.wgsl)) because depth textures must be declared with a specific type (`texture_depth_2d`) that can't be inferred automatically by the GLSL => WGSL converter.
+
+We can do better by computing a thickness for each texel (see next step), but if you are GPU limited it's a cheaper way to render fluid surfaces.
+
+## Improving the rendering with a thickness texture
+
+Instead of using a fixed thickness for the whole volume, we can try to compute it for each texel. This is achieved much like for the depth texture, but instead of generating a depth value for each point of the sphere (particle) we write a thickness value. To accumulate the values, we enable alpha blending (with the ADD function) and disable Z-testing so that all particles can contribute to the texture: even if a particle is not visible from the camera (because hidden behind other particles) it should still contribute to the thickness computation. Then, in the final rendering pass we use this texture to retrieve the thickness value used in the Beer's law equation.
+
+Thickness texture:
+
+![image](https://user-images.githubusercontent.com/4152247/174442033-26a45177-6691-4490-9300-7e37647cd1af.png)
+
+As you can see, the resolution is low (the thickness texture is 256x256 in this screenshot). It's okay, because the thickness is a low frequency signal, the values are smooth and don't vary much from one point to the other. In any case, you should try to use a texture as small as possible for the thickness  texture because it is quite fill-rate intensive. Also, as for the depth texture, we apply a blurring on this texture. This time, however, a standard 2D gaussian blur is enough, we don't need a bilateral filtering.
+
+Blurred thickness texture:
+
+![image](https://user-images.githubusercontent.com/4152247/174442150-4ab4a4dd-1931-4fdc-a6c9-fda0affccd2b.png)
+
+Final rendering with a blurred thickness texture:
+
+![image](https://user-images.githubusercontent.com/4152247/174442445-e495c730-c4bf-454e-8a5b-1b95fd0e9eb4.png)
+
+`Et voilà!` That's what you need to do to render a set of particles as a fluid surface.
+
+The next section will delve more in-depth on some of the steps described and some others that I skipped over (as the inclusion of the fluid in an existing scene).
+
+# Implementation details
 
 # References
 
