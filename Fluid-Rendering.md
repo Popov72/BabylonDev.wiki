@@ -1,7 +1,7 @@
+![image](https://user-images.githubusercontent.com/4152247/174438836-b7b5949a-b2fe-4297-ba20-d0742f7cd45a.png)
+
 The fluid rendering implementation is based on the classic paper from Simon Green: [Screen Space Fluid
 Rendering for Games](https://developer.download.nvidia.com/presentations/2010/gdc/Direct3D_Effects.pdf). You can refer to this doc for more in-depth information as I won't always give too much details for some of the steps.
-
-![image](https://user-images.githubusercontent.com/4152247/174438836-b7b5949a-b2fe-4297-ba20-d0742f7cd45a.png)
 
 # Overview
 
