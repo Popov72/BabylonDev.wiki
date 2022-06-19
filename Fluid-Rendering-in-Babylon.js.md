@@ -93,6 +93,8 @@ The generated diffuse texture:
 
 The list of 3D coordinates for the dude has been generated thanks to the [PointsCloudSystem](https://doc.babylonjs.com/typedoc/classes/BABYLON.PointsCloudSystem) class, which can generate points spread over a mesh and is also able to generate vertex colors for these points by sampling the diffuse texture of the material.
 
+The shaders used to generate this texture are [particleDiffuse.vertex.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/particleDiffuse.vertex.glsl) / [particleDiffuse.fragment.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/particleDiffuse.fragment.glsl).
+
 The next section will delve more in-depth on some of the steps described and some others that I skipped over (as the inclusion of the fluid in an existing scene).
 
 # Implementation details
