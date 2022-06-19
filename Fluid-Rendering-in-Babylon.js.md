@@ -11,7 +11,7 @@ The inputs are simply a list of 3D coordinates representing the particles. Those
 
 ## Depth Rendering
 
-The first step is to render each particle as a sphere in a depth buffer. Strictly speaking, a 3D sphere can project to an ellipse in a 2D perspective projection, but in practice sticking with spheres work fine and is lighter/easier on computation.
+The first step is to treat each particle as a sphere and project them as circles to generate their depths in a texture. Strictly speaking, a 3D sphere can project to an ellipse in a 2D perspective projection, but in practice sticking to circles work fine and is lighter/easier on computation.
 
 ![image](https://user-images.githubusercontent.com/4152247/174353686-0bdccced-5f9f-43a6-b761-08f5730ee103.png)
 
