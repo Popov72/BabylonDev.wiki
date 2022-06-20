@@ -3,7 +3,7 @@
 The fluid rendering implementation is based on the classic paper from Simon Green: [Screen Space Fluid
 Rendering for Games](https://developer.download.nvidia.com/presentations/2010/gdc/Direct3D_Effects.pdf). You can refer to this doc for more in-depth information as I won't always give too much details for some of the steps.
 
-Note: in the pictures above and below, the particle positions come from a [pre-computed water simulation](https://github.com/ttnghia/RealTimeFluidRendering/releases/tag/Datasets)
+Note: in the pictures above and below, the particle positions come from a [pre-computed water simulation](https://github.com/ttnghia/RealTimeFluidRendering/releases/tag/Datasets) (**SphereDropGround** package)
 
 # Overview
 
