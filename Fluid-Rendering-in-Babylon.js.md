@@ -107,11 +107,13 @@ In the final rendering shader, we need to convert a linear view depth to NDC dep
 
 The projection matrix used to transform points from view space to clip space in Babylon.js is:
 
-![formula](https://render.githubusercontent.com/render/math?math=Proj_%7Bpersp%7D%20%3D%5Cbegin%7Bbmatrix%7D%0Aa%20%26%200%20%26%200%20%26%200%5C%5C%0A0%20%26%20b%20%26%200%20%26%200%5C%5C%0A0%20%26%200%20%26%20c%20%26%201%5C%5C%0A0%20%26%200%20%26%20d%20%26%200%0A%5Cend%7Bbmatrix%7D%20%5C%20with%5C%20c%3D%5Cfrac%7Bf%2Bn%7D%7Bf%5C%20-%5C%20n%7D%20%5C%20and%5C%20d%5C%20%3D%5C%20-%5Cfrac%7B2fn%7D%7Bf%5C%20-%5C%20n%7D!486)
+![formula](https://render.githubusercontent.com/render/math?math=Proj_%7Bpersp%7D%20%3D%5Cbegin%7Bbmatrix%7D%0Aa%20%26%200%20%26%200%20%26%200%5C%5C%0A0%20%26%20b%20%26%200%20%26%200%5C%5C%0A0%20%26%200%20%26%20c%20%26%201%5C%5C%0A0%20%26%200%20%26%20d%20%26%200%0A%5Cend%7Bbmatrix%7D%20%5C%20with%5C%20c%3D%5Cfrac%7Bf%2Bn%7D%7Bf%5C%20-%5C%20n%7D%20%5C%20and%5C%20d%5C%20%3D%5C%20-%5Cfrac%7B2fn%7D%7Bf%5C%20-%5C%20n%7D)
 
 So, the z coordinate in view space is transformed to clip space as:
 
-![formula](https://render.githubusercontent.com/render/math?math=z_%7Bpersp%7D%20%3D%5Cbegin%7Bbmatrix%7D%0Ax%20%26%20y%20%26%20z%20%26%201%0A%5Cend%7Bbmatrix%7D%5Cbegin%7Bbmatrix%7D%0A.%20%26%20.%20%26%200%20%26%20.%5C%5C%0A.%20%26%20.%20%26%200%20%26%20.%5C%5C%0A.%20%26%20.%20%26%20c%20%26%20.%5C%5C%0A.%20%26%20.%20%26%20d%20%26%20.%0A%5Cend%7Bbmatrix%7D%20%3Dcz%2Bd%3D%5Cfrac%7Bz(%20f%2Bn)%20-2fn%7D%7Bf-n%7D!499)
+![formula](https://render.githubusercontent.com/render/math?math=z_%7Bpersp%7D%20%3D%5Cbegin%7Bbmatrix%7D%0Ax%20%26%20y%20%26%20z%20%26%201%0A%5Cend%7Bbmatrix%7D%5Cbegin%7Bbmatrix%7D%0A.%20%26%20.%20%26%200%20%26%20.%5C%5C%0A.%20%26%20.%20%26%200%20%26%20.%5C%5C%0A.%20%26%20.%20%26%20c%20%26%20.%5C%5C%0A.%20%26%20.%20%26%20d%20%26%20.%0A%5Cend%7Bbmatrix%7D%20%3Dcz%2Bd%3D%5Cfrac%7Bz(%20f%2Bn)%20-2fn%7D%7Bf-n%7D)
+
+![image](https://user-images.githubusercontent.com/4152247/174779851-7fa779c5-330e-4a0b-a730-0ab5346ddbfe.png)
 
 # Using the Fluid Renderer
 
