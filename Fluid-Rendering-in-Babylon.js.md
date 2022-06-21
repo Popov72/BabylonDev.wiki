@@ -23,7 +23,7 @@ Here's a diffuse rendering to better see the particles:
 
 The depth must be a linear depth so that the blur post processes work as expected (see next step)! So, the depth texture is created by recording the z coordinate (in view space) of each projected point of the sphere. The shaders used to generate this texture are [particleDepth.vertex.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/particleDepth.vertex.glsl) / [particleDepth.fragment.glsl](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/particleDepth.fragment.glsl).
 
-The normals used for the diffuse (and final) rendering are computed thanks to the depth and the uv coordinates. The view space depth as well as the uv coordinates are converted to NDC space and these coordinates are transformed to view space by multiplying by the inverse projection matrix. We will describe the computation that converts Z from view space to NDC space a little further in the text as it is a question that comes often in the Babylon.js forums.
+The normals used for the diffuse (and final) rendering are computed thanks to the depth and the uv coordinates. The view space depth as well as the uv coordinates are converted to NDC (Normalized Device Coordinate) space and these coordinates are transformed to view space by multiplying by the inverse projection matrix. We will describe the computation that converts Z from view space to NDC space a little further in the text as it is a question that comes often in the Babylon.js forums.
 
 ## Depth blurring
 
@@ -100,6 +100,14 @@ The shaders used to generate this texture are [particleDiffuse.vertex.glsl](http
 The next section will delve more in-depth on some of the steps described and some others that I skipped over (as the inclusion of the fluid in an existing scene).
 
 # Implementation details
+
+## Converting linear view depth to NDC depth
+
+In the final rendering shader, we need to convert a linear view depth to NDC depth several times. Here's how to make the conversion.
+
+
+
+# Using the Fluid Renderer
 
 # References
 
