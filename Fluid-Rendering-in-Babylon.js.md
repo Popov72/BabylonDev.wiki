@@ -113,7 +113,7 @@ So, the z coordinate in view space is transformed to clip space as:
 
 ![formula](https://render.githubusercontent.com/render/math?math=z_%7Bpersp%7D%20%3D%5Cbegin%7Bbmatrix%7D%0Ax%20%26%20y%20%26%20z%20%26%201%0A%5Cend%7Bbmatrix%7D%5Cbegin%7Bbmatrix%7D%0A.%20%26%20.%20%26%200%20%26%20.%5C%5C%0A.%20%26%20.%20%26%200%20%26%20.%5C%5C%0A.%20%26%20.%20%26%20c%20%26%20.%5C%5C%0A.%20%26%20.%20%26%20d%20%26%20.%0A%5Cend%7Bbmatrix%7D%20%3Dcz%2Bd%3D%5Cfrac%7Bz(%20f%2Bn)%20-2fn%7D%7Bf-n%7D)
 
-![formula](https://user-images.githubusercontent.com/4152247/174779851-7fa779c5-330e-4a0b-a730-0ab5346ddbfe.png | width=631)
+![formula](https://user-images.githubusercontent.com/4152247/174779851-7fa779c5-330e-4a0b-a730-0ab5346ddbfe.png)
 
 # Using the Fluid Renderer
 
