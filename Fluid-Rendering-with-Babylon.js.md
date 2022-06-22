@@ -127,7 +127,7 @@ https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/renderFlu
 
 As explained above, we should use a kernel size for the bilateral blur so that the particles are blurred the same amount when the particles are near or far from the viewer.
 
-To this end, we should make the kernel size dependent on the projected size (on the screen) of the particle: a particle A which projects to two times the number of pixels of particle B will have a kernel size two times bigger.
+To this end, we should make the kernel size dependent on the projected size (on the screen) of the particle: a particle A which projects to two times the number of pixels of particle B should have a kernel size two times bigger.
 
 So, let's project the particle coordinate from view space to screen space (note that we are doing the computation on the Y coordinate and not X because the `b` coefficient is a little simpler than the `a` coefficient in the projection matrix):
 
