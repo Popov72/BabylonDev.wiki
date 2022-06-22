@@ -115,6 +115,8 @@ So, the z coordinate in view space is transformed to clip space as:
 
 Finally, the clip space z coordinate is transformed to NDC space by dividing by the clip space w coordinate:
 
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/175000552-90271df9-7da0-448f-95f5-0578ca86b66d.png" height="100" alt="Wclip computation"/></p>
+
 <p align="center"><img src="https://user-images.githubusercontent.com/4152247/174998830-371710c8-ad57-41aa-a453-bfe73fac5fdf.png" height="60" alt="Zndc computation"/></p>
 
 That's the formula used in the rendering shader:
