@@ -135,9 +135,9 @@ So, let's project the particle coordinate from view space to screen space (note 
 
 <p align="center"><img src="https://user-images.githubusercontent.com/4152247/175010259-20093d77-2099-4a23-8802-b29c6ed6d265.png" height="100" alt="Yclip computation"/></p>
 
-<p align="center"><img src="https://user-images.githubusercontent.com/4152247/175010401-2d72b72d-b737-42fb-bf88-2928583ffa1e.png" height="100" alt="Yndc computation"/></p>
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/175010401-2d72b72d-b737-42fb-bf88-2928583ffa1e.png" height="60" alt="Yndc computation"/></p>
 
-<p align="center"><img src="https://user-images.githubusercontent.com/4152247/175010477-88bf27bf-0432-41d5-94fc-3c869d60a514.png" height="100" alt="Yscreen computation"/></p>
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/175010477-88bf27bf-0432-41d5-94fc-3c869d60a514.png" height="60" alt="Yscreen computation"/></p>
 
 So, the screen size of the projected particle is (`d` being the particle diameter):
 
@@ -147,7 +147,7 @@ So, the screen size of the projected particle is (`d` being the particle diamete
 
 Note that everything can be precomputed, save for `Zview`:
 
-<p align="center"><img src="https://user-images.githubusercontent.com/4152247/4152247/175013113-a4b89566-6623-4722-bda2-d12ee7109017.png" height="60" alt="Projected particle constant "/></p>
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/175013113-a4b89566-6623-4722-bda2-d12ee7109017.png" height="60" alt="Projected particle constant "/></p>
 
 `blurFilterSize` is the user parameter used to adjust the blurring and `0.05` is used as a scaling factor so that `blurFilterSize = 10` is a good default value.
 
