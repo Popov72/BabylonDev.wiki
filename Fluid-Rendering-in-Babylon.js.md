@@ -123,6 +123,10 @@ That's the formula used in the rendering shader:
 
 https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/renderFluid.fragment.glsl#L43-L54
 
+## Computing the kernel size for the bilateral filter
+
+## Integrating the fluid into an existing scene
+
 # Using the Fluid Renderer
 
 # References
