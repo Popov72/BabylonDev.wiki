@@ -151,7 +151,9 @@ Note that everything can be precomputed, save for `Zview`:
 
 `blurFilterSize` is the user parameter used to adjust the blurring and `0.05` is used as a scaling factor so that `blurFilterSize = 10` is a good default value.
 
+To compute the kernel size, the bilateral blur shader is simply doing:
 
+https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/bilateralBlur.fragment.glsl#L11-L18
 
 ## Integrating the fluid into an existing scene
 
