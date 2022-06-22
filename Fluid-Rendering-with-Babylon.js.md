@@ -125,6 +125,34 @@ https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/renderFlu
 
 ## Computing the kernel size for the bilateral filter
 
+As explained above, we should use a kernel size for the bilateral blur so that the particles are blurred the same amount when the particles are near or far from the viewer.
+
+To this end, we should make the kernel size dependent on the projected size (on the screen) of the particle: a particle A which projects to two times the number of pixels of particle B will have a kernel size two times bigger.
+
+So, let's project the particle coordinate from view space to screen space (note that we are doing the computation on the Y coordinate and not X because the `b` coefficient is a little simpler than the `a` coefficient in the projection matrix):
+
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/174996174-a6f6e18b-2d9c-4817-9ae8-8a4f7c5c0714.png" height="100" alt="Perspective projection matrix"/></p>
+
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/175010259-20093d77-2099-4a23-8802-b29c6ed6d265.png" height="100" alt="Yclip computation"/></p>
+
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/175010401-2d72b72d-b737-42fb-bf88-2928583ffa1e.png" height="100" alt="Yndc computation"/></p>
+
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/175010477-88bf27bf-0432-41d5-94fc-3c869d60a514.png" height="100" alt="Yscreen computation"/></p>
+
+So, the screen size of the projected particle is (`d` being the particle diameter):
+
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/175012100-4f1b98ba-1c64-4422-9b0c-f85510ccccfb.png" height="60" alt="Particle screen size"/></p>
+
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/175012285-3a838cfe-22ea-4f73-9c7f-480b36cec7e2.png" height="60" alt="Constant b"/></p>
+
+Note that everything can be precomputed, save for `Zview`:
+
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/4152247/175013113-a4b89566-6623-4722-bda2-d12ee7109017.png" height="60" alt="Projected particle constant "/></p>
+
+`blurFilterSize` is the user parameter used to adjust the blurring and `0.05` is used as a scaling factor so that `blurFilterSize = 10` is a good default value.
+
+
+
 ## Integrating the fluid into an existing scene
 
 # Using the Fluid Renderer
