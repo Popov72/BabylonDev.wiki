@@ -101,7 +101,7 @@ The next section will delve more in-depth on some of the steps described and som
 
 # Implementation details
 
-## Converting linear view depth to NDC depth
+## Converting view depth to NDC depth
 
 In the final rendering shader, we need to convert a linear view depth to NDC depth several times. Here's how to make the conversion.
 
