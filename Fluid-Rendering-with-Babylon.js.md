@@ -149,7 +149,7 @@ Note that everything can be precomputed, save for `Zview`:
 
 <p align="center"><img src="https://user-images.githubusercontent.com/4152247/175013113-a4b89566-6623-4722-bda2-d12ee7109017.png" height="60" alt="Projected particle constant "/></p>
 
-`blurFilterSize` is the user parameter used to adjust the blurring and `0.05` is used as a scaling factor so that `blurFilterSize = 10` is a good default value.
+`blurFilterSize` is the user parameter used to adjust the blurring and `0.05` is a scaling factor so that `blurFilterSize = 10` is a good default value.
 
 To compute the kernel size, the bilateral blur shader is simply doing:
 
