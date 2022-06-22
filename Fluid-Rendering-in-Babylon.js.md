@@ -107,15 +107,15 @@ In the final rendering shader, we need to convert a linear view depth to NDC dep
 
 The projection matrix used to transform points from view space to clip space in Babylon.js is (perspective projection):
 
-<img src="https://user-images.githubusercontent.com/4152247/174996174-a6f6e18b-2d9c-4817-9ae8-8a4f7c5c0714.png" height="100" alt="Perspective projection matrix"/>
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/174996174-a6f6e18b-2d9c-4817-9ae8-8a4f7c5c0714.png" height="100" alt="Perspective projection matrix"/></p>
 
 So, the z coordinate in view space is transformed to clip space as:
 
-<img src="https://user-images.githubusercontent.com/4152247/174997365-0b98b637-a432-43dc-ac34-d3452b593079.png" height="100" alt="Zclip computation"/>
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/174997365-0b98b637-a432-43dc-ac34-d3452b593079.png" height="100" alt="Zclip computation"/></p>
 
 Finally, the clip space z coordinate is transformed to NDC space by dividing by the clip space w coordinate:
 
-<img src="https://user-images.githubusercontent.com/4152247/174998830-371710c8-ad57-41aa-a453-bfe73fac5fdf.png" height="100" alt="Zndc computation"/>
+<p align="center"><img src="https://user-images.githubusercontent.com/4152247/174998830-371710c8-ad57-41aa-a453-bfe73fac5fdf.png" height="60" alt="Zndc computation"/></p>
 
 That's the formula used in the rendering shader:
 
