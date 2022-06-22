@@ -157,6 +157,23 @@ https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/bilateral
 
 ## Integrating the fluid into an existing scene
 
+## Using the particle velocity to simulate foam
+
+This is just an experiment (not very conclusive at the time).
+
+When enabled, the velocity of the particle is written to the depth texture along with the depth (depth is in the Red component, (magnitude of) velocity in the G component). It is blurred in the same way than the depth by the bilateral blur.
+
+In the final rendering shader it is simply used to smoothly fade the color to white when the velocity is above a given (hard-coded) limit:
+
+```glsl
+    vec2 depthVel = texture2D(depthSampler, texCoord).rg;
+    ...
+#ifdef FLUIDRENDERING_VELOCITY
+    float velocity = depthVel.g;
+    finalColor = mix(finalColor, vec3(1.0), smoothstep(0.3, 1.0, velocity / 6.0));
+#endif
+```
+
 # Using the Fluid Renderer
 
 # References
