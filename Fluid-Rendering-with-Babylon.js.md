@@ -159,6 +159,39 @@ https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/bilateral
 
 ## Integrating the fluid into an existing scene
 
+The problem we want to tackle here is that the fluid should take into account the existing objects of the scene and be obstructed when objects are in front of it.
+
+So, in effect, we need to take into account the scene depth buffer when generating the fluid depth and thickness textures. Actually, we only need to add this support when generating the thickness texture because where the fluid is occluded the value in this texture will be 0, which is tested in the fluid renderings shader:
+
+```glsl
+#ifndef FLUIDRENDERING_FIXED_THICKNESS
+    if (depth >= cameraFar || depth <= 0. || thickness <= minimumThickness) {
+#else
+    if (depth >= cameraFar || depth <= 0. || bgDepth <= depthNonLinear) {
+#endif
+        vec3 backColor = texture2D(textureSampler, texCoord).rgb;
+        glFragColor = vec4(backColor, 1.);
+        return;
+    }
+```
+As you can see, we test that `thickness` is at least equal to `minimumThickness` to avoid returning early: that's to be able to skip isolated fluid particles that are too thin (`minimumThickness` is a parameter that the user can tune).
+
+You can also see we handle a second case where thickness is fixed (so **FLUIDRENDERING_FIXED_THICKNESS** is defined) and we don't use a thickness texture. In that case, we rely on a test between the depth value from the scene depth buffer (`bgDepth`) and the depth of the fluid (`depthNonLinear`). We could have also used this test in the thickness texture case, but doing as we did is likely faster because we limit the fill rate of the thickness texture where the fluid is occluded, and we also avoid a lookup in an additional texture (the scene depth buffer).
+
+For this scene:
+
+![image](https://user-images.githubusercontent.com/4152247/178117212-e87b9fe2-de77-42b8-9d6b-5ba95df3fef2.png)
+
+Here's what you get for the thickness texture without and with the scene depth buffer handling:
+
+| Without scene depth buffer handling | With scene depth buffer handling |
+|-------------------------------------|----------------------------------|
+|
+![image](https://user-images.githubusercontent.com/4152247/178117165-4e1c62fe-4cf6-4205-818e-98da4a6328f8.png)|
+![image](https://user-images.githubusercontent.com/4152247/178117238-e1068c84-759b-471c-884a-da39d03a265b.png)| 
+
+So, how to generate and use the scene depth buffer when generating the thickness texture? We need to understand how post processes are working in Babylon.js to be able to generate this buffer and use it in the thickness post process generation.
+
 ## Using the particle velocity to simulate foam
 
 This is just an experiment (not very conclusive at the time).
