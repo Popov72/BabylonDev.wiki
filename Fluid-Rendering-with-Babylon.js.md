@@ -194,15 +194,58 @@ We need to understand how post processes are working in Babylon.js to be able to
 
 ### Post processes in Babylon.js
 
-A post process is simply a render target texture + a shader. The shader is run over the texture and the result is generated into another texture.
+A post process is simply a render target texture (RTT) + a shader. The shader is run over the texture and the result is generated into another texture.
 
-The tricky part here is to understand that the texture the post process writes to is the render target texture of the *next* post process in the chain!
+The tricky part here is to understand that the texture the post process writes to is the RTT of the *next* post process in the chain!
 
 So, for the i<sup>th</sup> post process in a post process chain of `n` post processes:
-* its render target texture is filled by the post process at step `i-1`
-* it runs its shader over its render target texture and outputs the result in the render target texture of the post process at step `i+1`.
+* its RTT is filled by the post process at step `i-1`
+* it runs its shader over its RTT and outputs the result in the RTT of the post process at step `i+1`.
 
 Now, you can see there's a problem for the first and last post process because `i-1` and `i+1` are not defined, respectively.
+
+These special cases are handled like this:
+* the RTT of the first post process is filled with the scene rendering. It means that when there's at least one post process, instead of rendering the scene into the default frame buffer (ie. the screen), the system renders the scene into the RTT of the first post process of the chain
+* the last post process does its rendering into the default frame buffer (ie. the screen)
+
+That's all we need to know to be able to retrieve the scene depth buffer.
+
+### Using the scene depth buffer when generating the thickness texture
+
+As explained above, the first post process RTT is used to render the scene. So, if we enable generating the depth texture on this RTT we can retrieve it and reuse it later when generating the thickness texture.
+
+It is done like this:
+```javascript
+const firstPostProcess = camera._getFirstPostProcess();
+if (!firstPostProcess) {
+    return;
+}
+
+firstPostProcess.onSizeChangedObservable.add(() => {
+    if (!firstPostProcess.inputTexture.depthStencilTexture) {
+        firstPostProcess.inputTexture.createDepthStencilTexture(
+            0,
+            true,
+            this._engine.isStencilEnable,
+        );
+    }
+});
+```
+We do it in the `onSizeChangedObservable` event because that RTT can be recreated if you resize your browser, for eg. This event is called after `firstPostProcess.inputTexture` is recreated, so it's safe to call `createDepthStencilTexture` at that time.
+
+Using the depth texture generated this way when generating the thickness texture is simply a matter of doing:
+```typescript
+firstPostProcess.inputTexture._shareDepth(thicknessRT);
+```
+where `thicknessRT` is the `RenderTargetWrapper` used to generate the thickness texture.
+
+However, there's one subtlety here: we allow the user to use a different size for the thickness texture than for the scene! So, it's possible that `thicknessRT` has not the same width/height than the `firstPostProcess.inputTexture` RTT. In that case, you will end up with an error when trying to use the depth buffer of the scene with `thicknessRT` because it's not allowed to use different sizes for the depth texture and the regular output render texture.
+
+So, we must resize the scene depth texture so that it fits the dimensions of `thicknessRT` before being able to use it. There's a small helper class that does this ([CopyDepthTexture](https://github.com/Popov72/FluidRendering/blob/main/src/Utils/copyDepthTexture.ts)) as it's not totally straightforward because you are not allowed to simply perform a texture copy: copying to depth textures is not allowed (not in WebGL nor in WebGPU). So, you must issue a texture rendering and set `gl_FragDepth` with the source depth texture value (reading from a depth texture **is** allowed in a shader) to write to the (correctly sized) output depth texture.
+
+Note that we need to use two different shaders for WebGL and WebGPU because in WebGPU depth textures have a special type (`texture_depth_2d`) that the GLSL => WGSL converter can't infer automatically:
+* [WebGL shader](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/passDepth.fragment.glsl)
+* [WebGPU shader](https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/passDepth.fragment.wgsl)
 
 ## Using the particle velocity to simulate foam
 
