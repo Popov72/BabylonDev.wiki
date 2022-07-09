@@ -161,7 +161,7 @@ https://github.com/Popov72/FluidRendering/blob/main/src/assets/shaders/bilateral
 
 The problem we want to tackle here is that the fluid should take into account the existing objects of the scene and be obstructed when objects are in front of it.
 
-So, in effect, we need to take into account the scene depth buffer when generating the fluid depth and thickness textures. Actually, we only need to add this support when generating the thickness texture because where the fluid is occluded the value in this texture will be 0, which is tested in the fluid renderings shader:
+So, in effect, we need to take into account the scene depth buffer when generating the fluid depth and thickness textures. Actually, we only need to add this support when generating the thickness texture because where the fluid is occluded the value in this texture will be 0, which is tested in the fluid rendering shader:
 
 ```glsl
 #ifndef FLUIDRENDERING_FIXED_THICKNESS
