@@ -186,9 +186,7 @@ Here's what you get for the thickness texture without and with the scene depth b
 
 | Without scene depth buffer handling | With scene depth buffer handling |
 |-------------------------------------|----------------------------------|
-|
-![image](https://user-images.githubusercontent.com/4152247/178117165-4e1c62fe-4cf6-4205-818e-98da4a6328f8.png)|
-![image](https://user-images.githubusercontent.com/4152247/178117238-e1068c84-759b-471c-884a-da39d03a265b.png)| 
+|![image](https://user-images.githubusercontent.com/4152247/178117165-4e1c62fe-4cf6-4205-818e-98da4a6328f8.png)|![image](https://user-images.githubusercontent.com/4152247/178117238-e1068c84-759b-471c-884a-da39d03a265b.png)|
 
 So, how to generate and use the scene depth buffer when generating the thickness texture? We need to understand how post processes are working in Babylon.js to be able to generate this buffer and use it in the thickness post process generation.
 
