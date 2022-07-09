@@ -188,7 +188,21 @@ Here's what you get for the thickness texture without and with the scene depth b
 |-------------------------------------|----------------------------------|
 |![image](https://user-images.githubusercontent.com/4152247/178117165-4e1c62fe-4cf6-4205-818e-98da4a6328f8.png)|![image](https://user-images.githubusercontent.com/4152247/178117238-e1068c84-759b-471c-884a-da39d03a265b.png)|
 
-So, how to generate and use the scene depth buffer when generating the thickness texture? We need to understand how post processes are working in Babylon.js to be able to generate this buffer and use it in the thickness post process generation.
+So, how to generate and use the scene depth buffer when generating the thickness texture?
+
+We need to understand how post processes are working in Babylon.js to be able to generate this buffer and use it in the thickness post process generation.
+
+### Post processes in Babylon.js
+
+A post process is simply a render target texture + a shader. The shader is run over the texture and the result is generated into another texture.
+
+The tricky part here is to understand that the texture the post process writes to is the render target texture of the *next* post process in the chain!
+
+So, for the i<sup>th</sup> post process in a post process chain of `n` post processes:
+* its render target texture is filled by the post process at step `i-1`
+* it runs its shader over its render target texture and outputs the result in the render target texture of the post process at step `i+1`.
+
+Now, you can see there's a problem for the first and last post process because `i-1` and `i+1` are not defined, respectively.
 
 ## Using the particle velocity to simulate foam
 
