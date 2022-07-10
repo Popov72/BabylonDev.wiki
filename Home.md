@@ -1,2 +1,3 @@
+* [The demo](The-demo)
 * [Fluid Rendering with Babylon.js](Fluid-Rendering-with-Babylon.js)
-* The demo
+* [Fluid Simulation](Fluid-Simulation)
