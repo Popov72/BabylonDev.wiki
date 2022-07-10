@@ -75,7 +75,7 @@ Instead of a basic water jet, you can inject particles based on some predefined 
 Notes:
 * those shapes have been generated offline thanks to [SPlisHSPlasH Volume Sampler](https://splishsplash.readthedocs.io/en/latest/VolumeSampling.html)
 * the typical command line (used to generate *Dragon 0.04*): `.\VolumeSampling.exe -i .\Dragon_50k.obj -o Dragon_50k.vtk --viscosity 0.05 -r 0.04 -s "2.5 2.5 2.5"`
-* then, [ParaView](https://www.paraview.org/) has been used to load the .vtk file produced by the command line above and generate the .txt file you can find in `/src/assets/particles/`. For eg: [Dragon 0.04](https://github.com/Popov72/FluidRendering/blob/main/src/assets/particles/dragon_04.txt)
+* then, [ParaView](https://www.paraview.org/) has been used to load the .vtk file produced by the command line above and to generate the .txt file you can find in `/src/assets/particles/`. For eg: [Dragon 0.04](https://github.com/Popov72/FluidRendering/blob/main/src/assets/particles/dragon_04.txt)
 
 The 0.03 / 0.04 values in the names are the particle sizes used to generate the shapes. The lowest the value the more particles the object has. For eg, *Dragon 0.04* has 4507 particles, but *Dragon 0.03* has 10625. Even on a fast computer, you will likely not run at 60fps when using the 0.03 flavors...
 
@@ -83,3 +83,12 @@ The 0.03 / 0.04 values in the names are the particle sizes used to generate the 
 
 ![image](https://user-images.githubusercontent.com/4152247/178149612-c4cd1369-cf0e-4181-85e1-039f26a66de9.png)
 
+# Glass
+
+Source code: https://github.com/Popov72/FluidRendering/blob/main/src/scenes/fluidSimulationDemoGlass.ts
+
+Nothing really new in this demo except it is using a cut hollow sphere (both for rendering and collision) for the top tip of the glass (you can move the glass by dragging the top tip).
+
+![image](https://user-images.githubusercontent.com/4152247/178149984-629dcbfd-b2cf-4f23-810d-de3156e64565.png)
+
+![image](https://user-images.githubusercontent.com/4152247/178150040-1dd34252-01d2-4839-88f7-ed1df96019ce.png)
