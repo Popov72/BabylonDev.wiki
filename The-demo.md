@@ -66,6 +66,8 @@ Source code: https://github.com/Popov72/FluidRendering/blob/main/src/scenes/flui
 
 This demo demonstrates using a height map as a collision object, in addition to the wall and sphere of the previous demo (you can only drag the wall in this demo, as the sphere is moved automatically).
 
+![image](https://user-images.githubusercontent.com/4152247/178148879-128d519b-245a-4b61-9eef-15bbabe99920.png)
+
 Instead of a basic water jet, you can inject particles based on some predefined shapes:
 
 ![image](https://user-images.githubusercontent.com/4152247/178148965-b69302fc-9eda-4f5b-87b1-b74a1617e15f.png)
@@ -76,8 +78,6 @@ Notes:
 * then, [ParaView](https://www.paraview.org/) has been used to load the .vtk file produced by the command line above and generate the .txt file you can find in `/src/assets/particles/`. For eg: [Dragon 0.04](https://github.com/Popov72/FluidRendering/blob/main/src/assets/particles/dragon_04.txt)
 
 The 0.03 / 0.04 values in the names are the particle sizes used to generate the shapes. The lowest the value the more particles the object has. For eg, *Dragon 0.04* has 4507 particles, but *Dragon 0.03* has 10625. Even on a fast computer, you will likely not run at 60fps when using the 0.03 flavors...
-
-![image](https://user-images.githubusercontent.com/4152247/178148879-128d519b-245a-4b61-9eef-15bbabe99920.png)
 
 ![image](https://user-images.githubusercontent.com/4152247/178149576-3402786d-bfee-40b0-951b-2f4a582a82ba.png)
 
