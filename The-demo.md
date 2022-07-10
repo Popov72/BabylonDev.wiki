@@ -16,7 +16,7 @@ If using the **Generate diffuse texture** setting:
 
 ![image](https://user-images.githubusercontent.com/4152247/178147857-9a461e19-60fc-4677-a572-d48f46f59a3e.png)
 
-And the generated diffuse texture is:
+With the generated diffuse texture being:
 
 ![image](https://user-images.githubusercontent.com/4152247/178147869-fc8caa7f-1a22-49f9-819b-880565d7fd70.png)
 
