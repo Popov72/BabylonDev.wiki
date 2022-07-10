@@ -266,6 +266,26 @@ In the final rendering shader it is simply used to smoothly fade the color to wh
 
 # Using the Fluid Renderer
 
+The fluid renderer has been implemented as a scene component (like the depth renderer, for eg), so you can enable it by doing `scene.enableFluidRenderer()` (and do `fluidRenderer = scene.enableFluidRenderer()` to retrieve a pointer on the renderer) and disable it with `scene.disableFluidRenderer()`.
+
+The fluid renderer deals with two entities: `FluidRenderingObject` and `FluidRenderingTargetRenderer`. `FluidRenderingObject` is an object you want to render as a fluid: either a particle system (`FluidRenderingObjectParticleSystem`) or a raw list of particles (vertex coordinates - `FluidRenderingObjectVertexBuffer`). `FluidRenderingTargetRenderer` is the class that generates the depth / thickness / diffuse textures and renders the object(s) as a fluid. You can associate multiple `FluidRenderingObject` to a single `FluidRenderingTargetRenderer` or have multiple `FluidRenderingTargetRenderer` instances and dispatch your fluid objects among those target renderers. For performance sake it's better to use a single target renderer for multiple objects than creating a new target renderer instance for each object, but if the parameters of the target renderer must be different depending on the object to render you have no choice than creating additional target renderers.
+
+The `FluidRendererGUI` class lets you see the fluid objects and target renderers registered with the fluid renderer and allow changing their properties easily:
+
+![image](https://user-images.githubusercontent.com/4152247/178145625-8cc4bd8a-f1e2-4f67-a78e-a2d36dffd4e8.png)
+
+Regarding the particle systems, there's a new `renderAsFluid` property on the `ParticleSystem` class, so enabling the fluid renderer for a particle system is simply a matter of doing `particleSys.renderAsFluid = true`. The `FluidRenderingObject` and `FluidRenderingTargetRenderer` instances created under the hood when setting `renderAsFluid = true` can be retrieved by doing:
+
+```typescript
+const renderObject = fluidRenderer.getRenderObjectFromParticleSystem(particleSys);
+const fluidObject = renderObject.object;
+const targetRenderer = renderObject.targetRenderer;
+```
+
+if you want to change their properties afterward. Note you can also create a fluid object for a particle system by calling `fluidRenderer.addParticleSystem()`.
+
+To create a fluid object for a list of particles, use `fluidRenderer.addVertexBuffer()`.
+
 # References
 
 1. <a name="ref1">[Screen Space Fluid
