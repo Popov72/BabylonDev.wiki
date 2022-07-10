@@ -50,10 +50,34 @@ This demo displays a precomputed animation of around 80000 particles. The precom
 
 Source code: https://github.com/Popov72/FluidRendering/blob/main/src/scenes/fluidSimulationDemoBoxSphere.ts
 
-This demo is the first using the [fluid simulator](https://github.com/Popov72/FluidRendering/blob/main/src/scenes/FluidSimulator2/fluidSimulator.ts) to simulate fluid motion.
+This demo is the first using the [fluid simulator](https://github.com/Popov72/FluidRendering/blob/main/src/scenes/FluidSimulator2/fluidSimulator.ts) to simulate fluid motion. As the simulation is run on the javascript side, only a few thousand particles (at most, depends on your computer power) can be simulated, hence the relative big size of those particles.
 
 The wall and the sphere can be dragged with the mouse. You can also rotate the box using the directional cursor keys (click first on the screen to give focus to the scene!). You can also play with the **Check box bounds** and **Auto rotate box** settings.
 
 ![image](https://user-images.githubusercontent.com/4152247/178148733-5032fd3a-b671-41a6-b826-f814e5c523b1.png)
 
 ![image](https://user-images.githubusercontent.com/4152247/178148757-4b5fe672-97e7-4de0-a51f-c783f7630637.png)
+
+# Height map
+
+Source code: https://github.com/Popov72/FluidRendering/blob/main/src/scenes/fluidSimulationDemoHeightMap.ts
+
+This demo demonstrates using a height map as a collision object, in addition to the wall and sphere of the previous demo (you can only drag the wall in this demo, as the sphere is moved automatically).
+
+Instead of a basic water jet, you can inject particles based on some predefined shapes:
+
+![image](https://user-images.githubusercontent.com/4152247/178148965-b69302fc-9eda-4f5b-87b1-b74a1617e15f.png)
+
+Notes:
+* those shapes have been generated offline thanks to [SPlisHSPlasH Volume Sampler](https://splishsplash.readthedocs.io/en/latest/VolumeSampling.html)
+* the typical command line (used to generate *Dragon 0.04*): `.\VolumeSampling.exe -i .\Dragon_50k.obj -o Dragon_50k.vtk --viscosity 0.05 -r 0.04 -s "2.5 2.5 2.5"`
+* then, [ParaView](https://www.paraview.org/) has been used to load the .vtk file produced by the command line above and generate the .txt file you can find in `/src/assets/particles/`. For eg: [Dragon 0.04](https://github.com/Popov72/FluidRendering/blob/main/src/assets/particles/dragon_04.txt)
+
+The 0.03 / 0.04 values in the names are the particle sizes used to generate the shapes. The lowest the value the more particles the object has. For eg, *Dragon 0.04* has 4507 particles, but *Dragon 0.03* has 10625. Even on a fast computer, you will likely not run at 60fps when using the 0.03 flavors...
+
+![image](https://user-images.githubusercontent.com/4152247/178148879-128d519b-245a-4b61-9eef-15bbabe99920.png)
+
+![image](https://user-images.githubusercontent.com/4152247/178149576-3402786d-bfee-40b0-951b-2f4a582a82ba.png)
+
+![image](https://user-images.githubusercontent.com/4152247/178149612-c4cd1369-cf0e-4181-85e1-039f26a66de9.png)
+
