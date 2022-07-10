@@ -1,1 +1,16 @@
 The link to the demo is: https://popov72.github.io/FluidRendering/dist/index.html
+
+The demo itself is comprised of several sub-demos:
+
+![image](https://user-images.githubusercontent.com/4152247/178147456-9557e7de-313a-45d5-a463-d7ff9ba8a3d7.png)
+
+# Particle system
+
+It shows how a standard particle system can be rendered as a fluid by simply setting `particleSystem.renderAsFluid = true`.
+
+| Particle system | Particle system rendered as fluid |
+|-----------------|-----------------------------------|
+|![image](https://user-images.githubusercontent.com/4152247/178147736-b91a4430-e8a8-4e32-96a6-28fbba721ca1.png)|![image](https://user-images.githubusercontent.com/4152247/178147701-c863445f-2002-4b12-9190-98cd2d61ea1c.png)|
+
+If using the **Generate diffuse texture** setting:
+
