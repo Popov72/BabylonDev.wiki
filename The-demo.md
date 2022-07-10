@@ -97,7 +97,7 @@ Nothing really new in this demo except it is using a cut hollow sphere (both for
 
 Source code: https://github.com/Popov72/FluidRendering/blob/main/src/scenes/fluidSimulationDemoMeshSDF.ts
 
-This one demonstrates the use of a custom mesh as a collision object.
+This one demonstrates the use of a custom mesh as a collision object (both meshes can be moved by dragging with the mouse).
 
 The SDF representation of the mesh is generated offline thanks to [SDFGen](https://github.com/christopherbatty/SDFGen). I have forked my own version to improve a little the .obj loading code and to provide the binary exe file, so that users don't have to compile the project themselves (Windows only): [forked SDFGen](https://github.com/Popov72/SDFGen).
 
@@ -106,3 +106,5 @@ The **Dragon** and **High heels** SDF files used in the demo can be found in [SD
 ![image](https://user-images.githubusercontent.com/4152247/178150310-198f0b43-3890-40a8-b3fe-39f6322a1ffb.png)
 
 ![image](https://user-images.githubusercontent.com/4152247/178150358-a72c4f22-2e94-4320-bd28-80dc693ff980.png)
+
+Note: **High heels** model by cebraVFX found on Sketchfab (https://sketchfab.com/3d-models/high-heels-1561c09fc45349d680e48e3e007b64e0)
