@@ -6,6 +6,8 @@ The demo itself is comprised of several sub-demos:
 
 # Particle system
 
+Source code: https://github.com/Popov72/FluidRendering/blob/main/src/scenes/fluidSimulationDemoParticleSystem.ts
+
 It shows how a standard particle system can be rendered as a fluid by simply setting `particleSystem.renderAsFluid = true`.
 
 | Particle system | Same particle system rendered as fluid |
