@@ -2,6 +2,8 @@
 
 TODO
 
+[FluidSimulator source code](https://github.com/Popov72/FluidRendering/blob/main/src/scenes/FluidSimulator2/fluidSimulator.ts)
+
 # Collision handling
 
 TODO
