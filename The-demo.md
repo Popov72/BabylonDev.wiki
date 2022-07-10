@@ -56,6 +56,8 @@ The wall and the sphere can be dragged with the mouse. You can also rotate the b
 
 ![image](https://user-images.githubusercontent.com/4152247/178148733-5032fd3a-b671-41a6-b826-f814e5c523b1.png)
 
+**Check box bounds** unchecked:
+
 ![image](https://user-images.githubusercontent.com/4152247/178148757-4b5fe672-97e7-4de0-a51f-c783f7630637.png)
 
 # Height map
