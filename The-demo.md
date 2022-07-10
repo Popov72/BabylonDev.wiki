@@ -37,3 +37,12 @@ Starting position:
 Frame near the end of the demo:
 
 ![image](https://user-images.githubusercontent.com/4152247/178148286-85d20edb-5cfa-4ea6-aee5-0c2a481f5b18.png)
+
+# Precomputed particles - rendering only
+
+Source code: https://github.com/Popov72/FluidRendering/blob/main/src/scenes/fluidSimulationDemoPrecomputeRendering.ts
+
+This demo displays a precomputed animation of around 80000 particles. The precomputed particle positions are coming from https://github.com/ttnghia/RealTimeFluidRendering/releases/tag/Datasets (**SphereDropGround** dataset).
+
+![image](https://user-images.githubusercontent.com/4152247/178148512-07f8384e-010c-4b95-a182-cc6908ce5c83.png)
+
