@@ -46,3 +46,14 @@ This demo displays a precomputed animation of around 80000 particles. The precom
 
 ![image](https://user-images.githubusercontent.com/4152247/178148512-07f8384e-010c-4b95-a182-cc6908ce5c83.png)
 
+# Box, sphere and wall
+
+Source code: https://github.com/Popov72/FluidRendering/blob/main/src/scenes/fluidSimulationDemoBoxSphere.ts
+
+This demo is the first using the [fluid simulator](https://github.com/Popov72/FluidRendering/blob/main/src/scenes/FluidSimulator2/fluidSimulator.ts) to simulate fluid motion.
+
+The wall and the sphere can be dragged with the mouse. You can also rotate the box using the directional cursor keys (click first on the screen to give focus to the scene!). You can also play with the **Check box bounds** and **Auto rotate box** settings.
+
+![image](https://user-images.githubusercontent.com/4152247/178148733-5032fd3a-b671-41a6-b826-f814e5c523b1.png)
+
+![image](https://user-images.githubusercontent.com/4152247/178148757-4b5fe672-97e7-4de0-a51f-c783f7630637.png)
