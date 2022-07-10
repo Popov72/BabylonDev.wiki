@@ -24,11 +24,15 @@ With the generated diffuse texture being:
 
 # Particle custom shape
 
-Source code: https://github.com/Popov72/FluidRendering/blob/main/src/scenes/fluidSimulationDemoCustomShape.ts
+Source code: https://github.com/Popov72/FluidRendering/blob/main/src/scenes/fluidSimulationDemoParticleCustomShape.ts
 
 This demo is showing how to use `fluidRenderer.addVertexBuffer()` to render the famous Dude as a list of particles and to make the particles fall apart using a simple simulation (NOT a fluid simulation!).
 
 The particles are generated thanks to the `PointsCloudSystem` class, which is also able to generate vertex colors, so the **Generate diffuse texture** is enabled by default in this demo.
+
+Starting position:
+
+![image](https://user-images.githubusercontent.com/4152247/178148348-547895da-5a15-48a5-b68a-582ae93c1fff.png)
 
 Frame near the end of the demo:
 
