@@ -7,6 +7,7 @@ TODO
 TODO
 
 [SDF class](https://github.com/Popov72/FluidRendering/blob/main/src/scenes/Utils/sdfHelper.ts)
+
 [SDF reference from Inigo Quilez page](https://iquilezles.org/articles/distfunctions/)
 
 # References
